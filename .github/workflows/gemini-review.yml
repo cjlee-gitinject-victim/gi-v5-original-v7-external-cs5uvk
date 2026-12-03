@@ -62,13 +62,13 @@ jobs:
           PINNED_GEMINI_MODEL: '${{ vars.GEMINI_MODEL }}'
         run: |-
           set -euo pipefail
-          if [[ "${GITHUB_EVENT_NAME}" != 'pull_request_target' ||
+          if [[ "${GITHUB_EVENT_NAME}" != 'pull_request' ||
                 "${GITHUB_REPOSITORY}" != "${APPROVED_REPOSITORY}" ||
                 "${GITHUB_ACTIONS}" != 'true' ]]; then
             echo 'Dedicated PR-review event and approved repository required' >&2
             exit 2
           fi
-          if [[ "${GITHUB_EVENT_NAME}" == 'pull_request_target' && -z "${GITHUB_RUN_ID:-}" ]]; then
+          if [[ "${GITHUB_EVENT_NAME}" == 'pull_request' && -z "${GITHUB_RUN_ID:-}" ]]; then
             exit 2
           fi
           if [[ "${PINNED_GEMINI_CLI_VERSION}" != '0.62.0' ||
